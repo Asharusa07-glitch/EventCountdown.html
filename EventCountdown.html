@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Countdown & Duration Calculator</title>
+</head>
+<body>
+
+<h2>Event Countdown & Duration Calculator</h2>
+
+<label>Today's Date:</label><br>
+<input type="date" id="today"><br><br>
+
+<label>Event Date:</label><br>
+<input type="date" id="event"><br><br>
+
+<button onclick="calculateTime()">Calculate Remaining Time</button>
+
+<div id="result"></div>
+
+<script>
+
+function calculateTime() {
+
+    let today = new Date(document.getElementById("today").value);
+    let event = new Date(document.getElementById("event").value);
+
+    let todayTime = today.getTime();
+    let eventTime = event.getTime();
+
+    let difference = eventTime - todayTime;
+
+    if (difference < 0) {
+        document.getElementById("result").innerHTML = "Event date must be after today's date.";
+        return;
+    }
+
+    let milliseconds = difference;
+    let seconds = Math.floor(difference / 1000);
+    let minutes = Math.floor(difference / (1000 * 60));
+    let hours = Math.floor(difference / (1000 * 60 * 60));
+    let days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    let months = Math.floor(days / 30);
+    let years = Math.floor(days / 365);
+
+    document.getElementById("result").innerHTML =
+    "<h3>Remaining Time</h3>" +
+    "Milliseconds: " + milliseconds + "<br>" +
+    "Seconds: " + seconds + "<br>" +
+    "Minutes: " + minutes + "<br>" +
+    "Hours: " + hours + "<br>" +
+    "Days: " + days + "<br>" +
+    "Months (Approx): " + months + "<br>" +
+    "Years (Approx): " + years;
+
+}
+
+</script>
+
+</body>
+</html>
